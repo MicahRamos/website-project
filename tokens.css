@@ -1,0 +1,41 @@
+/* ==========================================
+   THEME CONFIGURATIONS (DARK RED + PALE YELLOW LIGHT)
+   ========================================== */
+
+:root {
+  --bg-dark: #120507;
+  --surface: #21090d;
+  --surface-elevated: #2f0d13;
+  --surface-border: rgba(248, 113, 113, 0.16);
+  --accent: #f97316;
+  --accent-secondary: #facc15;
+  --accent-glow: rgba(249, 115, 22, 0.22);
+  --warm-accent: #ef4444;
+  --warm-accent-soft: rgba(239, 68, 68, 0.16);
+  --warm-accent-border: rgba(250, 204, 21, 0.35);
+  --neon-green: #facc15;
+  --text-primary: #fff8f6;
+  --text-secondary: #d4b8b4;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 18px 36px rgba(10, 2, 4, 0.45);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  --bg-dark: #fcf3b8;
+  --surface: #fef8cf;
+  --surface-elevated: #f8ea98;
+  --surface-border: rgba(146, 64, 14, 0.18);
+  --accent: #ea580c;
+  --accent-secondary: #b45309;
+  --accent-glow: rgba(234, 179, 8, 0.34);
+  --warm-accent: #dc2626;
+  --warm-accent-soft: rgba(220, 38, 38, 0.11);
+  --warm-accent-border: rgba(180, 83, 9, 0.36);
+  --neon-green: #b45309;
+  --text-primary: #1c100e;
+  --text-secondary: #5c4038;
+  --shadow-card: 0 16px 32px rgba(120, 53, 15, 0.1);
+}
