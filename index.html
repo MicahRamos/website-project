@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -14,10 +14,16 @@
     <style>
       .hero {
         background-image:
-          linear-gradient(to top, rgba(5, 7, 11, 0.9) 30%, rgba(5, 7, 11, 0.5)),
+          linear-gradient(to top, rgba(18, 5, 7, 0.9) 30%, rgba(18, 5, 7, 0.45)),
           url("assets/images/jaromed-cover.webp");
         background-size: cover;
         background-position: center;
+      }
+
+      [data-theme="light"] .hero {
+        background-image:
+          linear-gradient(to top, rgba(18, 5, 7, 0.72) 25%, rgba(252, 243, 184, 0.25)),
+          url("assets/images/jaromed-cover.webp");
       }
 
       .brand-slogans-container {
@@ -37,13 +43,13 @@
       }
 
       .brand-slogan strong {
-        color: var(--accent);
+        color: var(--warm-accent);
         font-weight: 600;
       }
 
       .theme-select-btn {
-        background: rgba(56, 189, 248, 0.08);
-        border: 1px solid rgba(56, 189, 248, 0.4);
+        background: rgba(249, 115, 22, 0.12);
+        border: 1px solid var(--surface-border);
         color: var(--text-primary);
         font-family: inherit;
         font-size: 0.85rem;
@@ -57,8 +63,14 @@
       }
 
       .theme-select-btn:hover {
-        background-color: rgba(56, 189, 248, 0.2);
+        background-color: var(--warm-accent-soft);
         border-color: var(--accent);
+      }
+
+      [data-theme="light"] .theme-select-btn {
+        background-color: rgba(254, 248, 207, 0.92);
+        border-color: rgba(146, 64, 14, 0.32);
+        color: #1c100e;
       }
     </style>
   </head>
@@ -85,8 +97,8 @@
         <a class="button button-outline" href="portal.html">Patient Portal</a>
 
         <select id="themeSelect" onchange="setTheme(this.value)" class="theme-select-btn">
-          <option value="dark" style="background: #0e131f; color: #fff;">Dark Mode</option>
-          <option value="light" style="background: #0e131f; color: #fff;">Light Mode</option>
+          <option value="dark" style="background: #21090d; color: #fff8f6;">Dark Mode</option>
+          <option value="light" style="background: #fef8cf; color: #1c100e;">Light Mode</option>
         </select>
 
         <button
@@ -372,6 +384,16 @@
             Submit Consultation Request
           </button>
         </form>
+
+        <p
+          id="formStatusMessage"
+          class="form-reassurance"
+          role="status"
+          aria-live="polite"
+          style="display: none; text-align: center;"
+        >
+          We've received your request—our clinic care team will follow up during clinic hours.
+        </p>
       </div>
     </section>
 
@@ -405,7 +427,8 @@
 
       function handleFormSubmit(event) {
         event.preventDefault();
-        alert('Consultation request submitted successfully! We will contact you shortly.');
+        const statusMsg = document.getElementById('formStatusMessage');
+        if (statusMsg) statusMsg.style.display = 'block';
         document.getElementById('consultation-form').reset();
       }
     </script>
